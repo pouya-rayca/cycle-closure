@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cycle-closure"
+description = "Reconcile noisy molecular free-energy differences with weighted graph inference and independent cycle checks."
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ['numpy']
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+cycle-closure = "cycleclosure.__main__:main"
+
+[tool.setuptools]
+packages = ["cycleclosure"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
