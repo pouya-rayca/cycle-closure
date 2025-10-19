@@ -27,3 +27,9 @@ Each edge holds source, destination, observed destination minus source, and its 
 ## Scope
 
 Edge errors often share simulation inputs. Ignoring such correlations can distort uncertainty. A tree has zero closure degrees of freedom even if its measurements are poor. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
+
+## Validation study
+
+Audit redundant edges with leave-one-out predictions. Remove each edge in turn and predict it from the remaining network. Combine predictive and measurement variances before standardizing. A bridge has no independent check. Large discrepancies implicate a cycle, and do not by themselves identify a faulty measurement.
+
+See the [analysis](cycleclosure/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
