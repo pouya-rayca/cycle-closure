@@ -1,47 +1,53 @@
-# Cycle Closure
+# Reconciling relative free energies across a network of transformations
 
-Reconcile noisy molecular free-energy differences with weighted graph inference and independent cycle checks.
+If three reported transformations form a loop, their signed sum ought to vanish. A residual tells us something is inconsistent. Localizing the cause requires another independent path through the graph.
 
-## Research question
+Reconcile noisy molecular free-energy differences with weighted graph inference and independent cycle checks. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
 
-Can all reported free-energy changes arise from one set of node potentials? Fix a reference potential to zero, whiten the signed incidence matrix by edge uncertainties and solve by singular value decomposition. The residual sum of squares is a chi-square statistic under independent Gaussian measurement errors with known variances.
+```mermaid
+flowchart LR
+    A["Directed observations"]
+    B["Anchor and whiten"]
+    C["Fit node potentials"]
+    D["Remove one edge"]
+    E["Compare alternate paths"]
+    A --> B --> C --> D --> E
+```
 
-## Run an experiment
+## Run the study
 
-Use Python 3.11 or 3.12. The example runs locally without API keys or a network connection after installation.
+Use Python 3.11 or 3.12 from the repository root.
 
 ```sh
 python -m venv .venv
 . .venv/bin/activate
-python -m pip install -e '.[test]'
+python -m pip install -e '.[test,service]'
 cycle-closure examples/input.json
+python -m cycleclosure.experiment
 python -m pytest -q
 ```
 
-[Input fixture](examples/input.json) · [Example output](examples/report.json) · [Implementation](cycleclosure/model.py)
+The first command after installation reads [this input](examples/input.json) and writes a JSON report to standard output. The second runs the [controlled study](cycleclosure/experiment.py). Compare your output with the [reference report](examples/report.json) and [recorded experiment](examples/experiment.json). Minor floating-point differences can occur across numerical libraries.
 
-## Data and interpretation
+## What to look for
 
-Each edge holds source, destination, observed destination minus source, and its positive standard deviation. Use one energy unit throughout. Parallel edges are independent measurements. The input must form one connected graph. The reference node fixes the arbitrary energy origin.
+With known correlated errors, 95% interval coverage ranged from 93.9% to 95.6% across the three estimated nodes. Diagonal weighting gave 88.2% to 89.5%.
 
-## Scope
+Begin with bridge status. A bridge can have a tiny fitted residual simply because there is no competing constraint. Next examine the signed leave-one-out score. Its denominator includes uncertainty in the alternate route, which grows as information is removed.
+
+## Read the implementation
+
+| Question | Start here |
+| --- | --- |
+| Which assumptions drive the result? | [Derivation, worked example and failure modes](docs/methods.md) |
+| What does the estimator actually compute? | [Core implementation](cycleclosure/model.py) and [audit](cycleclosure/audit.py) |
+| Which checks are independent? | [Verification protocol](docs/verification.md) and [Rust computation](native/check.rs) |
+| How are runs stored and compared? | [Architecture and transaction model](docs/architecture.md) |
+| How do I replay a batch? | [Operator guide](docs/operations.md) |
+| How do I challenge the assumptions? | [Tests](tests) and [experiment design](docs/experiment.md) |
+
+## Scope and provenance
 
 Edge errors often share simulation inputs. Ignoring such correlations can distort uncertainty. A tree has zero closure degrees of freedom even if its measurements are poor. The example uses synthetic data. Its results are a check on the implementation and carry no empirical performance claim.
 
-## Validation study
-
-Audit redundant edges with leave-one-out predictions. Remove each edge in turn and predict it from the remaining network. Combine predictive and measurement variances before standardizing. A bridge has no independent check. Large discrepancies implicate a cycle, and do not by themselves identify a faulty measurement.
-
-See the [analysis](cycleclosure/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
-
-## Reproduce the experiment
-
-**Check uncertainty calibration under correlated edge errors**
-
-In a four-node network, simulate noise from independent edge measurements and shared node offsets. The latter cancel around every cycle. Compare nominal 95% coverage from diagonal weighting with generalized least squares after Cholesky whitening. The simulated covariance is known by construction.
-
-```sh
-python -m cycleclosure.experiment
-```
-
-[Experiment code](cycleclosure/experiment.py) · [Recorded results](examples/experiment.json) · [Checks](tests/test_experiment.py)
+This research prototype includes AI-assisted code and documentation. The model, audit, experiment and Rust calculation are specific to this project. The local run service, Go client and Java comparison utility follow a shared implementation across the portfolio so each repository can run independently.
