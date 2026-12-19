@@ -11,17 +11,17 @@ def audit(data, result):
     for i, row in enumerate(x):
         keep = np.arange(len(y)) != i
         if not keep.any() or np.linalg.matrix_rank(x[keep]) < x.shape[1]:
-            rows.append(dict(edge=i, status="bridge"))
+            rows.append({"edge": i, "status": "bridge"})
             continue
         v, cov = fit(x[keep], y[keep], s[keep])
         se = np.sqrt(s[i] ** 2 + row @ cov @ row)
         rows.append(
-            dict(
-                edge=i,
-                status="checked",
-                prediction=float(row @ v),
-                combined_se=float(se),
-                z=float((y[i] - row @ v) / se),
-            )
+            {
+                "edge": i,
+                "status": "checked",
+                "prediction": float(row @ v),
+                "combined_se": float(se),
+                "z": float((y[i] - row @ v) / se),
+            }
         )
     return rows
