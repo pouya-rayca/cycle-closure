@@ -1,7 +1,5 @@
 # Reconciling relative free energies across a network of transformations
 
-[![Tracked source bytes by language, including tests](docs/source-bytes.svg)](#implementation-map)
-
 If three reported transformations form a loop, their signed sum ought to vanish. A residual tells us something is inconsistent. Localizing the cause requires another independent path through the graph.
 
 Reconcile noisy molecular free-energy differences with weighted graph inference and independent cycle checks. The package runs as a Python command or as a local experiment service. The included study uses synthetic examples.
@@ -27,19 +25,6 @@ go run ./science < examples/input.json
 ```
 
 [Go implementation](science/main.go) · [Test cases](science/main_test.go) · [Example result](science/result.json)
-
-## Implementation map
-
-The chart counts bytes in tracked source and test files by extension. It excludes data, documentation, lockfiles and workflow configuration. Rebuild it from the repository root with `python scripts/source_bytes.py` after staging new files. GitHub Linguist uses its own classification rules.
-
-| Language | Module | Responsibility |
-| --- | --- | --- |
-| Python | [Model](cycleclosure/model.py) · [FastAPI](cycleclosure/service.py) | Research computation and experiment API |
-| Go | [Batch client](cmd/batch/batch.go) | Concurrent submissions with ordered receipts |
-| Rust | [Independent calculation](native/check.rs) | Recompute selected measurements from tabular observations |
-| Java | [Comparison utility](native/Compare.java) | Validate keys and numerical tolerances |
-| SQL | [SQLite schema](cycleclosure/schema.sql) | Transactional storage and windowed comparisons |
-| Shell | [Verification script](scripts/check.sh) | Build and run the cross-language checks |
 
 ## Run the study
 
