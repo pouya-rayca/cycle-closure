@@ -33,3 +33,15 @@ Edge errors often share simulation inputs. Ignoring such correlations can distor
 Audit redundant edges with leave-one-out predictions. Remove each edge in turn and predict it from the remaining network. Combine predictive and measurement variances before standardizing. A bridge has no independent check. Large discrepancies implicate a cycle, and do not by themselves identify a faulty measurement.
 
 See the [analysis](cycleclosure/audit.py) and [regression cases](tests/test_audit.py). The command includes these results under `audit`.
+
+## Reproduce the experiment
+
+**Check uncertainty calibration under correlated edge errors**
+
+In a four-node network, simulate noise from independent edge measurements and shared node offsets. The latter cancel around every cycle. Compare nominal 95% coverage from diagonal weighting with generalized least squares after Cholesky whitening. The simulated covariance is known by construction.
+
+```sh
+python -m cycleclosure.experiment
+```
+
+[Experiment code](cycleclosure/experiment.py) · [Recorded results](examples/experiment.json) · [Checks](tests/test_experiment.py)
