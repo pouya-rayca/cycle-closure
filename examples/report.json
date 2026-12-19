@@ -1,4 +1,52 @@
 {
+  "audit": [
+    {
+      "combined_se": 0.1807819944417067,
+      "edge": 0,
+      "prediction": 1.2198007471980064,
+      "status": "checked",
+      "z": -1.2158331800509108
+    },
+    {
+      "combined_se": 0.20009055920771968,
+      "edge": 1,
+      "prediction": 0.4144927536231888,
+      "status": "checked",
+      "z": -0.07243097165890504
+    },
+    {
+      "combined_se": 0.19266092505798596,
+      "edge": 2,
+      "prediction": 1.5154696132596677,
+      "status": "checked",
+      "z": -0.33981780809971224
+    },
+    {
+      "combined_se": 0.2522229028013176,
+      "edge": 3,
+      "prediction": -0.8647640330278017,
+      "status": "checked",
+      "z": -0.5361763958395448
+    },
+    {
+      "combined_se": 0.24561377403699422,
+      "edge": 4,
+      "prediction": -0.3878780260038795,
+      "status": "checked",
+      "z": -2.0850702530998317
+    },
+    {
+      "combined_se": 0.2230497362341485,
+      "edge": 5,
+      "prediction": -0.3334123222748814,
+      "status": "checked",
+      "z": -1.419359121737664
+    },
+    {
+      "edge": 6,
+      "status": "bridge"
+    }
+  ],
   "chi_square": 4.474592164801144,
   "covariance": [
     [
