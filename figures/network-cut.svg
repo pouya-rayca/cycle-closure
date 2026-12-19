@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="354" viewBox="0 0 960 354" role="img" aria-labelledby="title description">
+<title id="title">A bridge can hide a measurement error</title>
+<desc id="description">Two redundant paths constrain a network, while the sole connection to E transmits an error without increasing the residual.</desc>
+<rect width="960" height="354" rx="16" fill="#f8f6f2"/>
+<text x="34" y="46" fill="#172d42" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" text-anchor="start">A bridge can hide a measurement error</text>
+<line x1="74" y1="114" x2="270" y2="114" stroke="#00786d" stroke-width="3"/>
+<line x1="270" y1="114" x2="270" y2="246" stroke="#00786d" stroke-width="3"/>
+<line x1="74" y1="114" x2="270" y2="246" stroke="#00786d" stroke-width="3"/>
+<line x1="270" y1="246" x2="74" y2="246" stroke="#00786d" stroke-width="3"/>
+<line x1="74" y1="246" x2="74" y2="114" stroke="#00786d" stroke-width="3"/>
+<line x1="270" y1="114" x2="74" y2="246" stroke="#00786d" stroke-width="3"/>
+<line x1="74" y1="246" x2="74" y2="285" stroke="#c14920" stroke-width="4"/>
+<line x1="74" y1="285" x2="425" y2="285" stroke="#c14920" stroke-width="4"/>
+<line x1="425" y1="285" x2="425" y2="246" stroke="#c14920" stroke-width="4"/>
+<circle cx="74" cy="114" r="21" fill="#172d42"/>
+<text x="74" y="121" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">A</text>
+<circle cx="270" cy="114" r="21" fill="#172d42"/>
+<text x="270" y="121" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">B</text>
+<circle cx="270" cy="246" r="21" fill="#172d42"/>
+<text x="270" y="253" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">C</text>
+<circle cx="74" cy="246" r="21" fill="#172d42"/>
+<text x="74" y="253" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">D</text>
+<circle cx="423" cy="246" r="21" fill="#c14920"/>
+<text x="423" y="253" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="middle">E</text>
+<text x="347" y="193" fill="#c14920" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">+0.5</text>
+<text x="347" y="216" fill="#c14920" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="450" text-anchor="start">on D–E</text>
+<line x1="476" y1="80" x2="476" y2="278" stroke="#cedbe3" stroke-width="1"/>
+<text x="508" y="112" fill="#172d42" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="650" text-anchor="start">Effect of perturbing D–E</text>
+<text x="508" y="162" fill="#465e70" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="450" text-anchor="start">E relative to A</text>
+<text x="920" y="162" fill="#c14920" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="end">1.7604  →  2.2604</text>
+<text x="508" y="208" fill="#465e70" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="450" text-anchor="start">Fit statistic χ²</text>
+<text x="920" y="208" fill="#172d42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="end">4.4746  →  4.4746</text>
+<text x="508" y="254" fill="#465e70" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="450" text-anchor="start">Bridge residual</text>
+<text x="920" y="254" fill="#172d42" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="end">≈ 0  →  ≈ 0</text>
+<line x1="34" y1="300" x2="926" y2="300" stroke="#cedbe3" stroke-width="1"/>
+<text x="34" y="333" fill="#465e70" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="450" text-anchor="start">Five nodes, seven measurements. The highlighted edge is the only link between E and the network.</text>
+</svg>
