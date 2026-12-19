@@ -17,10 +17,10 @@ test = ["pytest>=8", "httpx2>=2", "fastapi>=0.168", "starlette>=1.11", "sqlalche
 cycle-closure = "cycleclosure.__main__:main"
 
 [tool.setuptools]
-packages = ["cycleclosure"]
+packages = ["cycleclosure", "robustnet"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+testpaths = ["tests", "robustnet/tests"]
 
 [tool.setuptools.package-data]
 cycleclosure = ["schema.sql"]

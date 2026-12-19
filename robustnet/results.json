@@ -1,0 +1,93 @@
+{
+  "seed": 827,
+  "repeats": 120,
+  "df": 4.0,
+  "shift": 10.0,
+  "sigma": 0.15,
+  "scenarios": {
+    "clean": null,
+    "redundant": "AB",
+    "two_paths": "AE",
+    "bridge": "DF"
+  },
+  "links": [
+    "AB",
+    "AC",
+    "AD",
+    "BC",
+    "BD",
+    "CD",
+    "AE",
+    "DE",
+    "DF",
+    "FG"
+  ],
+  "truth": [
+    0.0,
+    -0.8,
+    0.5,
+    -1.2,
+    0.7,
+    1.1,
+    0.2
+  ],
+  "results": {
+    "clean": {
+      "ordinary": 0.15440310696605006,
+      "student": 0.15480280876353236,
+      "delta": 0.00039970179748231616,
+      "tied": 0.0,
+      "min_rmse": 0.15480280876353236,
+      "max_rmse": 0.15480280876353236,
+      "multimodal": 0.0,
+      "unresolved": 0.008333333333333333,
+      "delta_mcse": 0.0007249155647954751,
+      "student_win_fraction": 0.5166666666666667
+    },
+    "redundant": {
+      "ordinary": 0.35424466385575987,
+      "student": 0.1681892817889646,
+      "delta": -0.18605538206679526,
+      "tied": 0.0,
+      "min_rmse": 0.1681892817889646,
+      "max_rmse": 0.1681892817889646,
+      "multimodal": 0.0,
+      "unresolved": 0.0,
+      "leverage": 0.4750000000000012,
+      "weight": 0.046965665554941215,
+      "downweighted": 1.0,
+      "delta_mcse": 0.004799799091016355,
+      "student_win_fraction": 1.0
+    },
+    "two_paths": {
+      "ordinary": 0.4188762856869024,
+      "student": 0.46312487478560554,
+      "delta": 0.04424858909870322,
+      "tied": 1.0,
+      "min_rmse": 0.17292068113465378,
+      "max_rmse": 0.7533290684365572,
+      "multimodal": 1.0,
+      "unresolved": 0.8333333333333334,
+      "leverage": 0.6000000000000008,
+      "weight": 0.5000000000053345,
+      "downweighted": 0.5,
+      "delta_mcse": 0.004307910255352717,
+      "student_win_fraction": 0.15
+    },
+    "bridge": {
+      "ordinary": 1.04911689148209,
+      "student": 1.0499785706811644,
+      "delta": 0.000861679199074363,
+      "tied": 0.0,
+      "min_rmse": 1.0499785706811644,
+      "max_rmse": 1.0499785706811644,
+      "multimodal": 0.0,
+      "unresolved": 0.008333333333333333,
+      "leverage": 1.0000000000000004,
+      "weight": 1.0,
+      "downweighted": 0.0,
+      "delta_mcse": 0.0006562231391605944,
+      "student_win_fraction": 0.4583333333333333
+    }
+  }
+}
