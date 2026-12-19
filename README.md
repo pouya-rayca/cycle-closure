@@ -14,6 +14,18 @@ flowchart LR
     A --> B --> C --> D --> E
 ```
 
+## Additional analysis
+
+**[Auditing free-energy networks in cycle coordinates](docs/advanced-computation.md)**
+
+The [Go executable](../science/main.go) calculates a joint inconsistency statistic directly from measured differences, without fitting node potentials. This offers an independent check on the Python weighted fit and shows which observations make apparent cycle failures correlated.
+
+```sh
+go run ./science < examples/input.json
+```
+
+[Go implementation](science/main.go) · [Test cases](science/main_test.go) · [Example result](science/result.json)
+
 ## Implementation map
 
 | Language | Module | Responsibility |
