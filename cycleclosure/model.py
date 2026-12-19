@@ -47,14 +47,14 @@ def analyze(data):
     names, x, y, s = design(data)
     v, cov = fit(x, y, s)
     z = (y - x @ v) / s
-    estimates = {data["anchor"]: dict(value=0.0, se=0.0)}
+    estimates = {data["anchor"]: {"value": 0.0, "se": 0.0}}
     for i, name in enumerate(names):
-        estimates[name] = dict(value=float(v[i]), se=float(np.sqrt(cov[i, i])))
-    return dict(
-        nodes=estimates,
-        chi_square=float(z @ z),
-        degrees_of_freedom=len(y) - len(v),
-        residual=(y - x @ v).tolist(),
-        covariance_order=names,
-        covariance=cov.tolist(),
-    )
+        estimates[name] = {"value": float(v[i]), "se": float(np.sqrt(cov[i, i]))}
+    return {
+        "nodes": estimates,
+        "chi_square": float(z @ z),
+        "degrees_of_freedom": len(y) - len(v),
+        "residual": (y - x @ v).tolist(),
+        "covariance_order": names,
+        "covariance": cov.tolist(),
+    }
